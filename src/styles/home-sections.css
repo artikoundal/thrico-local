@@ -1,0 +1,103 @@
+/* ==========================================================
+   HOME SECTIONS ENHANCEMENT
+   Keeps native theme animations running smoothly & fits viewport
+   ========================================================== */
+
+/* Let native UnifiedPlatform SVG/chart microanimations play smoothly on all screens */
+.ai-feature-wrapper .feature-col .gamification-runner,
+.ai-feature-wrapper .feature-col .pulse-path,
+.ai-feature-wrapper .feature-col .community-pulse-path,
+.ai-feature-wrapper .feature-col .community-center-logo-group,
+.ai-feature-wrapper .feature-col .insights-dashboard-card,
+.ai-feature-wrapper .feature-col .spin-icon,
+.ai-feature-wrapper .feature-col .active-chart-area,
+.ai-feature-wrapper .feature-col .active-chart-line,
+.ai-feature-wrapper .feature-col .active-members-widget circle,
+.ai-feature-wrapper .feature-col .chart-dot-pulse,
+.ai-feature-wrapper .feature-col .bar-chart-mini .bar,
+.ai-feature-wrapper .feature-col .circle-val,
+.ai-feature-wrapper .feature-col .live-area-line {
+  animation-play-state: running !important;
+}
+
+.ai-feature-wrapper .insights-dashboard-card {
+  width: 300px;
+  height: 186px;
+  transform: scale(0.74);
+  transform-origin: center center;
+  padding: 6px;
+  background: rgba(10, 12, 18, 0.92);
+  flex-shrink: 0;
+}
+
+.ai-feature-wrapper .col-enterprise .graphic-display-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Native security cards run smooth microanimations even before hover */
+.security-compliance-section .card-integrations .integ-track-left {
+  animation: marqueeLeft 14s linear infinite;
+}
+
+.security-compliance-section .card-integrations .integ-track-right {
+  animation: marqueeRight 14s linear infinite;
+}
+
+.security-compliance-section .card-security .sec-line {
+  animation: secLineDashFlow 2.2s linear infinite;
+}
+
+.security-compliance-section .card-security .sec-line[class*="sec-r"] {
+  animation: secLineDashFlowReverse 2.2s linear infinite;
+}
+
+.security-compliance-section .sec-center-hub {
+  width: 78px;
+  height: 78px;
+  background: rgba(13, 15, 22, 0.9);
+  border-radius: 12px;
+}
+
+.security-compliance-section .sso-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.security-compliance-section .sso-check {
+  color: #22c55e;
+  font-weight: 700;
+}
+
+/* Ensure flywheel 4 bottom feature cards render as a 4-column row on desktop */
+.flywheel-app .bottom-features-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1180px;
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .flywheel-app .bottom-features-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .flywheel-app .bottom-features-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fix Responsive Flywheel height cleanly when scaled */
+@media (min-width: 768px) and (max-width: 1120px) {
+  .gflywheel-canvas-container {
+    --flywheel-scale: 0.72;
+    height: 660px;
+  }
+}

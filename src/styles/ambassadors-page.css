@@ -1,0 +1,1194 @@
+.ambassadors-page-root {
+  --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  --color-bg: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-brand-blue: #2563eb;
+  --color-brand-dark: #18191c;
+
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 14px 30px -4px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ==========================================
+   Top Header Navigation Bar
+   ========================================== */
+.ambassador-navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo-text {
+
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-logo-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #2563eb;
+  border-radius: 50%;
+}
+
+.nav-cta-btn {
+  background-color: #18191c;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 50rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  border: none;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.nav-cta-btn:hover {
+  background-color: #334155;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================
+   Hero Section (Screenshot 1)
+   ========================================== */
+.ambassador-hero {
+  position: relative;
+  padding: 0rem 1.5rem 3rem;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Background Soft Glow Accents */
+.hero-glow-left {
+  position: absolute;
+  top: -10%;
+  left: -15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(254, 215, 215, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-glow-right {
+  position: absolute;
+  top: -10%;
+  right: -15%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(191, 219, 254, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-main-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.hero-main-title span {
+  color: #475569;
+  background: linear-gradient(135deg, #1e293b 0%, #64748b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle-lead {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+.hero-desc-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #64748b;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.hero-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+}
+
+.btn-ambassador-primary {
+  background-color: #18191c;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 50rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-ambassador-primary:hover {
+  background-color: #27272a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+}
+
+.btn-ambassador-outline {
+  background-color: #ffffff;
+  color: #1e293b;
+  border: 1.5px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 50rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-ambassador-outline:hover {
+  border-color: #0f172a;
+  background-color: #f8fafc;
+  color: #0f172a;
+  transform: translateY(-2px);
+}
+
+/* Hero Smily Girl Visual Container with Absolute Vector Overlay */
+.smily-girl-wrapper {
+  position: relative;
+  max-width: 780px;
+  margin: 0 auto;
+  border-radius: 24px;
+}
+
+.smily-girl-img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  display: block;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.vector-overlay-img {
+  position: absolute;
+  top: -25px;
+  right: -25px;
+  width: 95px;
+  height: 95px;
+  z-index: 10;
+  animation: floatBadge 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 20px rgba(37, 99, 235, 0.3));
+}
+
+@keyframes floatBadge {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(-12px) rotate(10deg);
+  }
+}
+
+/* ==========================================
+   Section 2: Human Connections (Animated Pillars) (Screenshot 2)
+   ========================================== */
+.section-human-connections {
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.connection-section-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+
+/* Two-line Staggered Heading (Matched to 1st Screenshot) */
+.human-connections-header-group {}
+
+.human-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-star-icon {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.human-title-text {
+  font-size: 40px;
+  font-weight: 400;
+  color: #0f172a;
+  line-height: 1.05;
+}
+
+.heading-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.human-connections-header-group {
+  width: 450px;
+}
+
+.connections-headline-text {
+  font-size: 40px;
+  font-weight: 400 !important;
+  color: #0f172a;
+  line-height: 1.05;
+  margin: 0;
+  padding-left: 16.8rem;
+  /* Indents "Connections" under "Human" exactly as in screenshot 1 */
+}
+
+.section-subtext {
+  font-size: 1rem;
+  color: #64748b;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+  line-height: 1.6;
+}
+
+/* Staggered Vertical Pill Carousel (Animated Section) */
+.animated-pills-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 2.5rem 1rem;
+  perspective: 1000px;
+  z-index: 22;
+
+}
+
+.pill-card-animated {
+  width: 110px;
+  height: 260px;
+  border-radius: 500px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12);
+  border: 4px solid #ffffff;
+  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: floatPill 4.5s ease-in-out infinite alternate;
+  cursor: pointer;
+  will-change: transform, width, box-shadow;
+}
+
+.pill-card-animated img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.pill-card-animated::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(37, 99, 235, 0.5) 0%, rgba(236, 72, 153, 0.15) 50%, transparent 80%);
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.4s ease;
+}
+
+/* Staggered Floating Delays & Heights */
+.pill-card-animated:nth-child(1) {
+  height: 280px;
+  animation-delay: 0s;
+}
+
+.pill-card-animated:nth-child(2) {
+  height: 250px;
+  animation-delay: 0.7s;
+}
+
+.pill-card-animated:nth-child(3) {
+  height: 305px;
+  animation-delay: 1.4s;
+}
+
+.pill-card-animated:nth-child(4) {
+  height: 260px;
+  animation-delay: 2.1s;
+}
+
+.pill-card-animated:nth-child(5) {
+  height: 275px;
+  animation-delay: 2.8s;
+}
+
+.pill-card-animated:nth-child(6) {
+  height: 295px;
+  animation-delay: 3.5s;
+}
+
+/* Interactive Hover Focus & Fluid Expansion */
+.pill-card-animated:hover {
+  width: 145px !important;
+  transform: translateY(-22px) scale(1.06) !important;
+  box-shadow: 0 28px 50px -10px rgba(37, 99, 235, 0.35), 0 0 25px rgba(236, 72, 153, 0.25);
+  border-color: #ffffff;
+  z-index: 20;
+}
+
+.pill-card-animated:hover img {
+  transform: scale(1.18);
+}
+
+.pill-card-animated:hover::after {
+  opacity: 0.3;
+}
+
+/* Smooth Focus Dimming on Non-Hovered Sibling Pills */
+.animated-pills-wrapper:hover .pill-card-animated:not(:hover) {
+  opacity: 0.75;
+  transform: scale(0.95);
+  filter: blur(0.5px);
+}
+
+/* Circle Persons Oval Image Container (Matched to Reference Screenshot) */
+.circle-persons-container {
+  position: relative;
+  width: 420px;
+  max-width: 90vw;
+  height: 520px;
+  margin: 2rem auto 3rem;
+  border-radius: 500px;
+  overflow: visible;
+}
+
+.circle-persons-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 500px;
+  display: block;
+  box-shadow: 0 24px 50px rgba(37, 99, 235, 0.2);
+}
+
+/* Connection Vector Ring Overlay Badge (Top Right of Circle Image) */
+.connection-vector-overlay {
+  position: absolute;
+  top: 35px;
+  right: -25px;
+  width: 105px;
+  height: 105px;
+  z-index: 12;
+  cursor: pointer;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.16));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.connection-vector-overlay:hover {
+  transform: scale(1.12) rotate(12deg);
+}
+
+.connection-vector-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Keyframe Animations */
+@keyframes floatPill {
+  0% {
+    transform: translateY(0px);
+  }
+
+  100% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   Section 3: What Do You Get? (Screenshot 3 & 4)
+   ========================================== */
+.section-what-you-get {
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.purple-blob-icon {
+  width: 54px;
+  height: 54px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+/* Intersect Photo Grid Collage Image Container (714x505) */
+.intersect-img-wrapper {
+  max-width: 714px;
+  margin: 2.5rem auto 4rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intersect-img-wrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+.intersect-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* Staggered Overlapping Cascade Deck (Matched to 2nd Screenshot) */
+/* Staggered Overlapping Cascade Deck (Matched to 2nd Screenshot) */
+.benefit-cards-container {
+  position: relative;
+  width: 550px;
+  height: 780px;
+  margin: 3rem auto 6rem;
+  display: block;
+}
+
+.benefit-card {
+  position: absolute;
+  width: 185px;
+  height: 245px;
+  border-radius: 24px;
+  padding: 1.6rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.35rem;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-sizing: border-box;
+}
+
+.benefit-card:hover {
+  transform: translateY(-10px) scale(1.05) !important;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.15) !important;
+  z-index: 30 !important;
+}
+
+.benefit-card-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.benefit-card-title {
+  font-size: 0.935rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+/* Individual Gradient Schemes and Precise Staggered Offsets (Image 2 Parity) */
+
+/* Card 1 (Yellow/Coral): Top Right - "Build a Career That Stands Out" */
+.benefit-card-1 {
+  top: 0px;
+  left: 210px;
+  z-index: 1;
+  background: linear-gradient(180deg, #FFF5A5 0%, #FFB5A3 100%);
+}
+
+/* Card 2 (Mint/Lime): Upper Left - "Gain Exclusive Industry Exposure & Insights" */
+.benefit-card-2 {
+  top: 135px;
+  left: 45px;
+  z-index: 2;
+  background: linear-gradient(180deg, #D5FAEC 0%, #EFFDA8 100%);
+}
+
+/* Card 3 (Lavender/Aqua): Middle Right - "Expand Your Professional Network Nationwide" */
+.benefit-card-3 {
+  top: 205px;
+  left: 335px;
+  z-index: 3;
+  background: linear-gradient(180deg, #E6E8FF 0%, #D4FAF5 100%);
+}
+
+/* Card 4 (Pink/Peach): Center - "Earn Recognition, Rewards & Certificates" */
+.benefit-card-4 {
+  top: 315px;
+  left: 175px;
+  z-index: 4;
+  background: linear-gradient(180deg, #FDE2F3 0%, #FFD6C9 100%);
+}
+
+/* Card 5 (Ice Blue/Mint): Bottom Left - "Unlock Exclusive Internships & Career Opportunities" */
+.benefit-card-5 {
+  top: 455px;
+  left: 20px;
+  z-index: 5;
+  background: linear-gradient(180deg, #E0F2FE 0%, #D0FAEE 100%);
+}
+
+/* Card 6 (Butter Yellow/Sunset): Bottom Right - "Become a Recognized Campus Leadership Voice" */
+.benefit-card-6 {
+  top: 525px;
+  left: 310px;
+  z-index: 6;
+  background: linear-gradient(180deg, #FFF399 0%, #FFA698 100%);
+}
+
+/* Multi-Loop Curly Swoosh SVG Vector (Placed behind text under Card 6) */
+.curly-loop-swoosh-wrapper {
+  position: absolute;
+  bottom: -55px;
+  right: -30px;
+  width: 270px;
+  z-index: 5;
+  /* Lower than Card 6 text so it sweeps under the card */
+  pointer-events: none;
+}
+
+.curly-loop-swoosh-svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .benefit-cards-container {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .benefit-card {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+    height: 210px;
+  }
+
+  .curly-loop-swoosh-wrapper {
+    display: none;
+  }
+}
+
+/* ==========================================
+   Section 4: How does It Work (Exact 2nd Screenshot Parity)
+   ========================================== */
+.section-how-it-works {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Header container with overlapping purple blob background */
+.how-it-works-header-container {
+  position: relative;
+  display: inline-block;
+}
+
+.purple-blob-bg-svg {
+  position: absolute;
+  left: -55px;
+  top: -20px;
+  width: 155px;
+  height: 135px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.how-it-works-text-group {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+
+.how-main-heading {
+  font-size: 2.65rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.how-sub-badge {
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.02em;
+  margin-top: 0.4rem;
+  text-align: right;
+  padding-right: 0.5rem;
+}
+
+/* 3D Layered Trapezoid Card Deck (Matched to Image 2 - Top Wide, Bottom Narrow) */
+.trapezoid-cards-stack {
+  max-width: 530px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.trapezoid-card {
+  width: 100%;
+  margin-bottom: -5px;
+  filter: drop-shadow(0 24px 36px rgba(15, 23, 42, 0.16));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.trapezoid-card-content {
+  background: #fff;
+  /* Exact 3D Trapezoid Geometry (Image 2 Parity: Top Wide 100%, Bottom Narrow 86%) */
+  clip-path: polygon(0% 0%, 100% 0%, 93% 100%, 7% 100%);
+  padding: 2.1rem 3.8rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  border-radius: 20px 20px 20px 20px;
+}
+
+.trapezoid-card:hover {
+  transform: translateY(-8px) scale(1.03) !important;
+  filter: drop-shadow(0 32px 48px rgba(15, 23, 42, 0.24)) !important;
+  z-index: 20 !important;
+}
+
+.card-1 {
+  z-index: 1;
+}
+
+.card-2 {
+  z-index: 2;
+}
+
+.card-3 {
+  z-index: 3;
+}
+
+.card-4 {
+  z-index: 4;
+}
+
+.card-icon-wrapper {
+  width: 80px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ambassadors-page-root .trapezoid-card .card-title-text {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+
+/* Oval Spotlight Image Card */
+.spotlight-oval-wrapper {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 3.5rem auto 2.5rem;
+}
+
+.spotlight-oval-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+  border: 4px solid #ffffff;
+}
+
+.spotlight-ring-badge {
+  position: absolute;
+  top: 10px;
+  right: -10px;
+  width: 50px;
+  height: 50px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   Section 5: Who Can Apply? (Exact 2nd Screenshot Parity)
+   ========================================== */
+.section-who-can-apply {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.who-can-apply-header-container {
+  position: relative;
+  display: inline-block;
+}
+
+.who-can-apply-text-group {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+}
+
+.who-main-heading {
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.who-sub-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 0.5rem;
+  text-align: right;
+  padding-right: 0.2rem;
+}
+
+/* Criteria Pills Layout with Tilted Angles & Photo Cutouts */
+.criteria-pills-container {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8rem;
+  padding: 2rem 0;
+}
+
+/* Floating Photo Cutouts (Exact Image 2 Parity) */
+.criteria-photo-circle {
+  position: absolute;
+  top: -35px;
+  right: 25px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  border: 3px solid #ffffff;
+  z-index: 5;
+}
+
+.criteria-photo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.criteria-photo-arch-left {
+  position: absolute;
+  top: 197px;
+  left: -46px;
+  width: 130px;
+  height: 76px;
+  border-radius: 90px 90px 0 0;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+  z-index: 1;
+  transform: rotate(87deg);
+}
+
+.criteria-photo-arch-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.criteria-photo-arch-right {
+  position: absolute;
+  bottom: -76px;
+  right: -55px;
+  width: 210px;
+  height: 121px;
+  border-radius: 100px 100px 0 0;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+  z-index: 1;
+  transform: rotate(-49deg);
+}
+
+
+
+.criteria-photo-arch-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Tilted Pill Cards */
+.criteria-pill-card {
+  width: 100%;
+  border-radius: 500px;
+  padding: 1.25rem 2.5rem;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 12px 25px rgba(15, 23, 42, 0.1);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+}
+
+.criteria-pill-card:hover {
+  transform: scale(1.03) rotate(0deg) !important;
+  z-index: 10;
+}
+
+.pill-green-card {
+  background: #22c55e;
+  max-width: 390px;
+  transform: rotate(-6deg) translateX(-35px);
+}
+
+.pill-purple-card {
+  background: #b066fe;
+  max-width: 580px;
+  transform: rotate(3deg) translateX(10px);
+  padding: 1.35rem 2.8rem;
+  font-size: 1.1rem;
+}
+
+.pill-blue-card {
+  background: #0066FF;
+  max-width: 530px;
+  transform: rotate(-3deg) translateX(-20px);
+  font-size: 1.1rem;
+}
+
+/* Footer Section */
+.ambassador-footer {
+  border-top: 1px solid #e2e8f0;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+/* ==========================================
+   Responsive Breakpoints
+   ========================================== */
+@media (max-width: 991px) {
+  .hero-main-title {
+    font-size: 2.75rem;
+  }
+
+  .hero-collage-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-main-title {
+    font-size: 2.2rem;
+  }
+
+  .section-headline-lg {
+    font-size: 2rem;
+  }
+
+  .animated-pills-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pill-card-animated {
+    width: 90px;
+    height: 200px !important;
+  }
+
+  .hero-collage-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- NEXT STYLE --- */
+
+.thr-form-wrap {
+ max-width: 100%;
+ margin: 0 auto;
+ padding: 0px 15px;
+ }
+.campus-form .wpcf7-not-valid-tip{
+ display:none;
+}
+
+.campus-form form.form-submitted .wpcf7-not-valid-tip{
+ display:block;
+}
+span.wpcf7-list-item-label {
+ top: -5px;
+ position: relative;
+ font-size: 15px;
+}
+ .thr-form-wrap br {
+ display: none;
+ }
+
+ .thr-row {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
+ gap: 12px;
+ margin-bottom: 12px;
+ }
+
+ .thr-col label, .thr-field label, .thr-social > label {
+ display: block;
+ font-size: 15px;
+ color: #0A0A0A;
+ margin-bottom: 8px;
+ font-weight: 400;
+}
+ .thr-col label span {
+ font-size: 15px;
+ color: #0A0A0A;
+}
+
+ .comment-text {
+ font-size: 15px;
+ color: #301e1e9c !important;
+ margin: 0 0 10px;
+}
+
+ .thr-form-wrap input,
+ .thr-form-wrap select,
+ .thr-form-wrap textarea {
+ width: 100% !important;
+ border: 1px solid #d5d5d5;
+ padding: 10px !important;
+ border-radius: 7px !important;
+ font-size: 15px !important;
+ outline: none !important;
+ color: #666 !important;
+ box-sizing: border-box !important;
+ }
+
+ .thr-form-wrap input::placeholder,
+ .thr-form-wrap textarea::placeholder {
+ color: #666 !important;
+font-size:15px;
+ }
+
+ .thr-form-wrap textarea {
+ height: 75px;
+ resize: none;
+ }
+
+ .thr-form-wrap select {
+ appearance: none;
+ -webkit-appearance: none;
+ -moz-appearance: none;
+ background-image: url("data:image/svg+xml;utf8,<svg fill='%23777777' height='22' viewBox='0 0 24 24' width='22' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>") !important;
+ background-repeat: no-repeat !important;
+ background-position: right 15px center !important;
+ background-size: 18px !important;
+ padding-right: 45px !important;
+ cursor: pointer;
+ }
+
+ .thr-field {
+ margin-bottom: 12px;
+ }
+
+ .thr-social {
+ width: 100%;
+ margin-bottom: 14px;
+ }
+
+ .thr-social-row {
+ width: 100%;
+ display: grid;
+ grid-template-columns: 235px 1fr;
+ gap: 8px;
+ align-items: center;
+ margin-bottom: 8px;
+ }
+
+ .thr-social-row .wpcf7-form-control-wrap {
+ width: 100%;
+ display: block;
+ }
+
+ .thr-social-row select,
+ .thr-social-row input[type="url"],
+ .social-name,
+ .social-link {
+ width: 100% !important;
+ }
+
+ .social-row-2,
+ .social-row-3,
+ .social-row-4,
+ .social-row-5 {
+ display: none;
+ margin-top: 8px;
+ }
+
+ .thr-social-row p {
+ display: contents;
+ }
+
+ .thr-check {
+ width: 100%;
+ margin: 16px 0 18px;
+ }
+
+ .thr-check .wpcf7-list-item {
+ margin: 0 !important;
+ display: block;
+ width: 100%;
+ }
+
+ .thr-check input[type="checkbox"] {
+ width: 22px !important;
+ min-width: 22px !important;
+ height: 22px !important;
+ padding: 0 !important;
+ margin-top: 15px;
+ margin-right: 10px;
+ border-radius: 6px !important;
+ }
+
+ @media (max-width: 767px) {
+ .thr-form-wrap {
+ padding: 40px 15px;
+ }
+
+ .thr-row,
+ .thr-social-row {
+ grid-template-columns: 1fr;
+ }
+
+ .thr-form-heading h2 {
+ font-size: 22px;
+ }
+
+ .thr-check label {
+ font-size: 14px !important;
+ }
+ }
+
+.ambassadors-page-root .contact-btn-sec button,
+.ambassadors-page-root #campus-ambassador button[type="submit"] {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 24px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.92px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ambassadors-page-root .contact-btn-sec button:hover,
+.ambassadors-page-root #campus-ambassador button[type="submit"]:hover {
+  background: #202020cc;
+  opacity: 0.85;
+}
+
+.ambassadors-page-root .campus-form form.form-submitted .wpcf7-not-valid-tip,
+.ambassadors-page-root .wpcf7-not-valid-tip {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 4px;
+  display: block;
+}
+
+.ambassadors-page-root .ambassador-success-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  font-size: 14.5px;
+  font-weight: 500;
+}

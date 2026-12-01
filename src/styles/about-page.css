@@ -1,0 +1,448 @@
+/* =========================================================
+   About Us Page Styles — Matching https://thrico.com/about-us/
+   ========================================================= */
+
+.about-page-root .solution-hero {
+  position: relative;
+  padding: 120px 24px 70px 24px;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, rgba(248, 250, 252, 0.8) 0%, #ffffff 100%);
+}
+
+.about-page-root .solution-hero.top-space {
+  padding-top: 120px !important;
+}
+
+.about-page-root .solution-hero::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  left: -219px;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 140, 110, 0.45) 0%, rgba(255, 180, 160, 0.15) 36%, rgba(255, 255, 255, 0) 48%);
+  filter: blur(39px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-page-root .solution-hero::after {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -219px;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 185, 255, 0.45) 0%, rgba(180, 215, 255, 0.15) 36%, rgba(255, 255, 255, 0) 48%);
+  filter: blur(39px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-page-root .solution-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 893px;
+  margin: 0 auto;
+}
+
+.about-page-root .solution-hero .hero-title {
+  margin-bottom: 14px !important;
+}
+
+.about-page-root .solution-hero .hero-subtitle {
+  margin: 14px auto 0 auto;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 680px;
+}
+
+.about-page-root .about-hero-img-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 32px;
+}
+
+.about-page-root .about-hero-img-wrap img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.about-page-root p.enterprise-subtitle-white {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  letter-spacing: -0.2px;
+}
+
+/* -------------------------------------------------------------
+   MISSION SECTION
+   ------------------------------------------------------------- */
+.about-page-root .mission-container {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  margin-bottom: 100px;
+}
+
+.about-page-root .mission-left {
+  padding: 48px 44px 40px 44px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-page-root .mission-text {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.about-page-root .mission-text p {
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.about-page-root .mission-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------
+   CORE VALUES SECTION (8-Card Grid)
+   ------------------------------------------------------------- */
+.about-page-root .values-container {
+  margin-bottom: 100px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.about-page-root .values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.about-page-root .value-card {
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-page-root .value-card:nth-child(4n) {
+  border-right: none;
+}
+
+.about-page-root .value-card:nth-child(n+5) {
+  border-bottom: none;
+}
+
+.about-page-root .value-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.about-page-root .value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-page-root .value-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.about-page-root .icon-purple svg {
+  stroke: #b088f5;
+}
+
+.about-page-root .icon-pink svg {
+  stroke: #ec4899;
+}
+
+.about-page-root .icon-amber svg {
+  stroke: #f59e0b;
+}
+
+.about-page-root .icon-blue svg {
+  stroke: #60a5fa;
+}
+
+.about-page-root .icon-rose svg {
+  stroke: #f43f5e;
+}
+
+.about-page-root .icon-yellow svg {
+  stroke: #fbbf24;
+}
+
+.about-page-root .icon-lavender svg {
+  stroke: #c084fc;
+}
+
+.about-page-root .icon-magenta svg {
+  stroke: #e879f9;
+}
+
+.about-page-root .value-number {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5563;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.about-page-root .value-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.about-page-root .value-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9ca3af;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------------------
+   OUR JOURNEY SECTION
+   ------------------------------------------------------------- */
+.about-page-root .journey-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+
+.about-page-root .journey-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 28px 24px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-page-root .journey-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+}
+
+.about-page-root .journey-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.about-page-root .journey-num-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #27272a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-page-root .journey-category-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-page-root .tag-origin {
+  color: #a855f7;
+}
+
+.about-page-root .tag-foundation {
+  color: #22c55e;
+}
+
+.about-page-root .tag-expansion {
+  color: #3b82f6;
+}
+
+.about-page-root .tag-vision {
+  color: #ff5733;
+}
+
+.about-page-root .journey-card-body {
+  margin-bottom: 24px;
+}
+
+.about-page-root .journey-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-page-root .journey-card-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #6b7280;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.about-page-root .journey-card-footer {
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.about-page-root .journey-card-footer svg {
+  width: 15px;
+  height: 15px;
+}
+
+.about-page-root .status-origin {
+  color: #a855f7;
+}
+
+.about-page-root .status-foundation {
+  color: #22c55e;
+}
+
+.about-page-root .status-expansion {
+  color: #3b82f6;
+}
+
+.about-page-root .status-vision {
+  color: #ff5733;
+}
+
+/* -------------------------------------------------------------
+   RESPONSIVE MEDIA QUERIES
+   ------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .about-page-root .solution-hero,
+  .about-page-root .solution-hero.top-space {
+    padding: 100px 20px 50px 20px !important;
+  }
+
+  .about-page-root .solution-hero::before {
+    width: 220px;
+    height: 220px;
+    top: 1px;
+    left: -74px;
+    filter: blur(50px);
+    opacity: 0.9;
+  }
+
+  .about-page-root .solution-hero::after {
+    width: 220px;
+    height: 220px;
+    top: 1px;
+    right: -74px;
+    filter: blur(50px);
+    opacity: 0.9;
+  }
+
+  .about-page-root .solution-hero .hero-title {
+    margin-top: 0;
+  }
+
+  .about-page-root .mission-container {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page-root .mission-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 36px 28px;
+  }
+
+  .about-page-root .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-page-root .value-card {
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .about-page-root .value-card:nth-child(2n) {
+    border-right: none;
+  }
+
+  .about-page-root .value-card:nth-child(n+7) {
+    border-bottom: none;
+  }
+
+  .about-page-root .journey-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page-root .mission-container,
+  .about-page-root .values-container {
+    margin-bottom: 50px;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-page-root .solution-hero,
+  .about-page-root .solution-hero.top-space {
+    padding: 96px 16px 36px 16px !important;
+  }
+
+  .about-page-root .solution-hero-content .hero-title {
+    font-size: 26px !important;
+    line-height: 1.3;
+  }
+
+  .about-page-root .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page-root .value-card {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .about-page-root .value-card:last-child {
+    border-bottom: none;
+  }
+
+  .about-page-root .journey-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

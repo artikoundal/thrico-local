@@ -1,0 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import './styles/thrico-style.css';
+@import './styles/thrive.css';
+@import './styles/solution-templates.css';
+@import './styles/inline-styles.css';
+@import './styles/home-sections.css';
+
+/* ==========================================================
+   THRICO GLOBAL DESIGN SYSTEM
+   Headings: Plus Jakarta Sans
+   Body & Paragraphs: Inter, sans-serif
+   ========================================================== */
+
+:root {
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-paragraph: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+
+  /* Colors */
+  --primary: #0866FF;
+  --primary-hover: #0052cc;
+  --accent: #FF8965;
+  --accent-orange: #FD5531;
+  --bg-dark: #070709;
+  --bg-card-dark: rgba(13, 14, 18, 0.95);
+  --text-dark: #141416;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border-light: #ededeb;
+  --border-dark: rgba(255, 255, 255, 0.1);
+
+  /* Tab Colors */
+  --lime-bg: #E8F5E9;
+  --lime-color: #2E7D32;
+  --ube-bg: #EDE7F6;
+  --ube-color: #673AB7;
+  --tangerine-bg: #FFF3E0;
+  --tangerine-color: #E65100;
+  --blueberry-bg: #E3F2FD;
+  --blueberry-color: #1565C0;
+  --pomegranate-bg: #FFEBEE;
+  --pomegranate-color: #C62828;
+  --dragonfruit-bg: #FCE4EC;
+  --dragonfruit-color: #AD1457;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+.thrico-app-root {
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Headings default to Plus Jakarta Sans unless overridden by page templates */
+:where(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  font-variation-settings: normal;
+}
+
+:where(h1, .h1) { font-weight: 700; }
+:where(h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) { font-weight: 600; }
+
+:where(strong, b) {
+  font-weight: 700;
+}
+
+:where(p, .paragraph, .lead, .enterprise-description-text) {
+  font-family: var(--font-paragraph);
+  font-variation-settings: normal;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.thrico-footer ul,
+.nav__list--ul,
+.mobile-nav-list,
+.best-for-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Layout & grid utilities are provided by Bootstrap 5 */
+
+/* ==========================================================
+   BUTTONS & CTAs
+   ========================================================== */
+a.white-btn,
+.white-btn,
+a.thrico-btns,
+.thrico-btns,
+a.thrico-outline-btn,
+.thrico-outline-btn,
+a.thrico-outline-btns,
+.thrico-outline-btns {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 12px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13.92px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  width: auto;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+}
+
+a.white-btn,
+.white-btn {
+  background-color: #f0f0f0 !important;
+  color: #000 !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+}
+
+a.white-btn:hover,
+.white-btn:hover {
+  background-color: #dedede !important;
+  opacity: 0.70 !important;
+  transform: unset !important;
+  box-shadow: none !important;
+  color: #000 !important;
+}
+
+a.thrico-btns,
+.thrico-btns {
+  background-color: #000 !important;
+  color: #ffffff !important;
+  width: auto !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+a.thrico-btns:hover,
+.thrico-btns:hover {
+  background-color: #202020cc !important;
+  opacity: 0.75 !important;
+  transform: unset !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+a.thrico-outline-btn,
+.thrico-outline-btn {
+  background: transparent !important;
+  color: #f0f0f0 !important;
+  border: 1px solid #f0f0f0 !important;
+  width: auto !important;
+}
+
+a.thrico-outline-btn:hover,
+.thrico-outline-btn:hover {
+  background: #f0f0f0 !important;
+  color: #000 !important;
+  border-color: #f0f0f0 !important;
+  transform: none !important;
+}
+
+a.thrico-outline-btns,
+.thrico-outline-btns {
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+  width: auto !important;
+}
+
+a.thrico-outline-btns:hover,
+.thrico-outline-btns:hover {
+  background: #000;
+  color: #fff;
+}
+
+
+
+/* ==========================================================
+   HERO AVATAR BADGES (from user front-page.php)
+   ========================================================== */
+.hero-section .avatar-badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.hero-section .avatar-badge i,
+.hero-section .avatar-badge svg,
+.hero-section .avatar-badge svg.lucide {
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  stroke-width: 2.2px !important;
+}
+
+@media (max-width: 991px) {
+  .hero-section .avatar-badge {
+    width: 24px;
+    height: 24px;
+    bottom: -3px;
+    right: -2px;
+  }
+
+  .hero-section .avatar-badge i,
+  .hero-section .avatar-badge svg,
+  .hero-section .avatar-badge svg.lucide {
+    width: 13px !important;
+    height: 13px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 13px !important;
+    max-height: 13px !important;
+    stroke-width: 2px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-section .avatar-badge {
+    width: 16px !important;
+    height: 16px !important;
+    bottom: -1px !important;
+    right: -1px !important;
+    border-width: 1px !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .hero-section .avatar-badge i,
+  .hero-section .avatar-badge svg,
+  .hero-section .avatar-badge svg.lucide {
+    width: 9px !important;
+    height: 9px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 9px !important;
+    max-height: 9px !important;
+    stroke-width: 2px !important;
+  }
+}
+
+@media (max-width: 399px) {
+  .hero-section .avatar-badge {
+    width: 14px !important;
+    height: 14px !important;
+    bottom: -1px !important;
+    right: -1px !important;
+  }
+
+  .hero-section .avatar-badge i,
+  .hero-section .avatar-badge svg,
+  .hero-section .avatar-badge svg.lucide {
+    width: 8px !important;
+    height: 8px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 8px !important;
+    max-height: 8px !important;
+    stroke-width: 2px !important;
+  }
+}
+
+/* ==========================================================
+   VIDEO SECTION
+   ========================================================== */
+.video-section {
+  padding: 40px 0 60px 0;
+  background: #ffffff;
+}
+
+.video-thumbnail-wrapper {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.video-thumbnail-wrapper .cover-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video-thumbnail-wrapper:hover .cover-img {
+  transform: scale(1.02);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: transparent;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.video-thumbnail-wrapper:hover .play-button {
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.6));
+}
+
+@media (max-width: 767px) {
+  .play-button {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==========================================================
+   TRUSTED BY SECTION
+   ========================================================== */
+.trusted-by-section {
+  padding: 60px 0;
+  background: #ffffff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.enterprise-heading-box {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.enterprise-title-main {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  color: #141416;
+  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+}
+
+.enterprise-description-text {
+  font-size: 16px;
+  color: #64748b;
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: 0;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  padding: 10px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+}
+
+.marquee-content {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 100%;
+  gap: 4.5rem;
+  padding-right: 4.5rem;
+  animation: scrollX 22s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+
+.marquee-content img {
+  height: 48px;
+  width: 160px;
+  object-fit: contain;
+  opacity: 0.65;
+  filter: grayscale(100%);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+}
+
+.marquee-content img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+@keyframes scrollX {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 768px) {
+  .marquee-container {
+    max-width: 100%;
+  }
+
+  .marquee-content {
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    animation-duration: 16s;
+  }
+
+  .marquee-content img {
+    height: 36px;
+    width: 110px;
+  }
+}
+
+
+/* ==========================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================== */
+@media (max-width: 1024px) {
+
+  .features-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .thrive-feature_item {
+    grid-template-columns: 1fr;
+    padding: 36px 24px;
+  }
+
+  .ff-guides-photo-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .orbit-container {
+    width: 360px;
+    height: 360px;
+  }
+
+  .orbit-ring-inner {
+    inset: 50px;
+  }
+
+  .avatar-card {
+    width: 38px;
+    height: 38px;
+  }
+
+  .avatar-badge {
+    width: 18px;
+    height: 18px;
+  }
+
+  .avatar-badge svg {
+    width: 9px !important;
+    height: 9px !important;
+  }
+
+  .hero-wrapper {
+    min-height: 820px;
+    padding-top: 100px;
+  }
+
+  .features-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ff-guides-photo-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .security-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
