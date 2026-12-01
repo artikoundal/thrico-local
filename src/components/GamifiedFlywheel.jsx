@@ -256,12 +256,12 @@ export default function GamifiedFlywheel({ setCurrentPage }) {
 
         <div className="text-center mt-4">
           <a
-            href="#pricing"
+            href="#roi-calculator"
             className="thrico-btns"
             onClick={(e) => {
               if (setCurrentPage) {
                 e.preventDefault();
-                setCurrentPage('pricing');
+                setCurrentPage('roi-calculator');
               }
             }}
           >

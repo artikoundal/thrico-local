@@ -15,6 +15,7 @@ import {
   InsightsPage,
   PodcastsPage,
   PricingPage,
+  RoiCalculatorPage,
   ThrivingCommunitiesPage,
 } from './pages';
 import { initThemeScripts } from './scripts/theme-scripts';
@@ -25,6 +26,7 @@ const STATIC_PAGES = new Set([
   'pricing',
   'about-us',
   'careers',
+  'roi-calculator',
   'thriving-communities',
   'podcasts',
   'insights',
@@ -93,6 +95,7 @@ export default function App() {
     if (currentPage === 'pricing') return <PricingPage />;
     if (currentPage === 'about-us') return <AboutUsPage />;
     if (currentPage === 'careers') return <CareersPage />;
+    if (currentPage === 'roi-calculator') return <RoiCalculatorPage />;
     if (currentPage === 'thriving-communities') return <ThrivingCommunitiesPage />;
     if (currentPage === 'podcasts') return <PodcastsPage />;
     if (currentPage === 'insights') return <InsightsPage />;

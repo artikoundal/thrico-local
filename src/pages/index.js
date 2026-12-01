@@ -1,6 +1,7 @@
 export { default as HomePage } from './HomePage';
 export { default as ContactUsPage } from './ContactUsPage';
 export { default as PricingPage } from './PricingPage';
+export { default as RoiCalculatorPage } from './RoiCalculatorPage';
 export { default as AboutUsPage } from './AboutUsPage';
 export { default as CareersPage } from './CareersPage';
 export { default as ThrivingCommunitiesPage } from './ThrivingCommunitiesPage';

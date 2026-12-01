@@ -201,11 +201,11 @@ export default function Header({ currentPage, setCurrentPage }) {
                 {/* 4. ROI Calculator */}
                 <li>
                   <a
-                    className="nav__list--link"
+                    className={`nav__list--link ${currentPage === 'roi-calculator' ? 'is-active' : ''}`}
                     href="#roi-calculator"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick();
+                      handleNavClick(null, 'roi-calculator');
                     }}
                   >
                     <div className="nav__link--pw">
@@ -695,7 +695,7 @@ export default function Header({ currentPage, setCurrentPage }) {
                 <li className="mobile-nav-item" onClick={() => handleNavClick('community-flywheel')}>
                   <span>Gamification</span>
                 </li>
-                <li className="mobile-nav-item" onClick={() => handleNavClick()}>
+                <li className="mobile-nav-item" onClick={() => handleNavClick(null, 'roi-calculator')}>
                   <span>ROI Calculator</span>
                 </li>
                 <li className="mobile-nav-item" onClick={() => navigateToPanel('about')}>

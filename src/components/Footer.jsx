@@ -257,7 +257,7 @@ export default function Footer({ setCurrentPage }) {
                 <h3 className="thrico-col-header">RESOURCES</h3>
                 <ul className="thrico-col-list">
                   <li><a href="#thriving-communities" className="thrico-link" onClick={(e) => handleNav(e, 'thriving-communities')}>Thriving Communities</a></li>
-                  <li><a href="#home" className="thrico-link" onClick={(e) => handleNav(e, 'home')}>ROI Calculator</a></li>
+                  <li><a href="#roi-calculator" className="thrico-link" onClick={(e) => handleNav(e, 'roi-calculator')}>ROI Calculator</a></li>
                   <li><a href="#blog" className="thrico-link" onClick={(e) => handleNav(e, 'blog')}>Blog</a></li>
                   <li><a href="#blog/customer-engagement-platform" className="thrico-link" onClick={(e) => handleNav(e, 'blog/customer-engagement-platform')}>Featured Article</a></li>
                   <li><a href="#faqs" className="thrico-link" onClick={(e) => handleNav(e, 'faqs')}>FAQs</a></li>
