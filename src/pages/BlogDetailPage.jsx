@@ -10,6 +10,7 @@ const ROUTE_LOOKUP = {
   careers: 'careers',
   career: 'careers',
   'roi-calculator': 'roi-calculator',
+  gamification: 'gamification',
   'contact-us': 'contact-us',
   'thriving-communities': 'thriving-communities',
   podcasts: 'podcasts',

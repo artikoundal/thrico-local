@@ -11,6 +11,7 @@ import {
   EventDetailPage,
   EventsPage,
   FaqsPage,
+  GamificationPage,
   HomePage,
   InsightsPage,
   PodcastsPage,
@@ -27,6 +28,7 @@ const STATIC_PAGES = new Set([
   'about-us',
   'careers',
   'roi-calculator',
+  'gamification',
   'thriving-communities',
   'podcasts',
   'insights',
@@ -96,6 +98,7 @@ export default function App() {
     if (currentPage === 'about-us') return <AboutUsPage />;
     if (currentPage === 'careers') return <CareersPage />;
     if (currentPage === 'roi-calculator') return <RoiCalculatorPage />;
+    if (currentPage === 'gamification') return <GamificationPage />;
     if (currentPage === 'thriving-communities') return <ThrivingCommunitiesPage />;
     if (currentPage === 'podcasts') return <PodcastsPage />;
     if (currentPage === 'insights') return <InsightsPage />;

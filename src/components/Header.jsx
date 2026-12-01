@@ -184,11 +184,11 @@ export default function Header({ currentPage, setCurrentPage }) {
                 {/* 3. Gamification */}
                 <li>
                   <a
-                    className="nav__list--link"
-                    href="#community-flywheel"
+                    className={`nav__list--link ${currentPage === 'gamification' ? 'is-active' : ''}`}
+                    href="#gamification"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick('community-flywheel');
+                      handleNavClick(null, 'gamification');
                     }}
                   >
                     <div className="nav__link--pw">
@@ -692,7 +692,7 @@ export default function Header({ currentPage, setCurrentPage }) {
                     <polyline points="9 18 15 12 9 6"></polyline>
                   </svg>
                 </li>
-                <li className="mobile-nav-item" onClick={() => handleNavClick('community-flywheel')}>
+                <li className="mobile-nav-item" onClick={() => handleNavClick(null, 'gamification')}>
                   <span>Gamification</span>
                 </li>
                 <li className="mobile-nav-item" onClick={() => handleNavClick(null, 'roi-calculator')}>
