@@ -707,7 +707,9 @@ b {
   }
 
 .col-gamification:hover .crown-sparkle,
-.feature-col.col-gamification:hover .crown-sparkle {
+.feature-col.col-gamification:hover .crown-sparkle,
+.col-gamification:hover .crown-sparkle-star,
+.feature-col.col-gamification:hover .crown-sparkle-star {
     animation: crownSparkleTwinkle 4.2s ease-in-out infinite;
   }
 
@@ -827,7 +829,9 @@ b {
       transform-origin: 202px -38px;
     }
 .col-gamification .crown-sparkle,
-.feature-col.col-gamification .crown-sparkle {
+.feature-col.col-gamification .crown-sparkle,
+.col-gamification .crown-sparkle-star,
+.feature-col.col-gamification .crown-sparkle-star {
       animation: crownSparkleTwinkle 4.2s ease-in-out infinite !important;
     }
 .col-moderation .pulse-path,

@@ -415,7 +415,7 @@ button.thrico-nav-btn.thrico-next {
     gap: clamp(2px, 0.4vw, 4px);
     padding: clamp(4px, 0.6vw, 8px) clamp(2px, 0.4vw, 6px);
     white-space: nowrap;
-    font-family: 'Unbounded';
+    font-family: var(--font-heading, 'Plus Jakarta Sans', 'Inter', sans-serif);
     font-size: clamp(0.55rem, 0.95vw, 0.85rem);
     font-weight: 500;
     color: var(--text-secondary);
@@ -478,225 +478,6 @@ button.thrico-nav-btn.thrico-next {
             transparent 85%) border-box;
     animation: border-spin 3s linear infinite;
 }
-
-/* Rotating Border */
-@property --border-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0turn;
-}
-
-@keyframes border-spin {
-    to {
-        --border-angle: 1turn;
-    }
-}
-
-/* Left Member Profile Card */
-.c360-profile-card {
-    --border-angle: 0turn;
-    background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        conic-gradient(from var(--border-angle),
-            #e6e8ee 14%,
-            #0966ff 35%,
-            #ff5733 50%,
-            #0966ff 65%,
-            #e6e8ee 86%) border-box;
-    border: 1.5px solid transparent;
-    border-radius: 20px;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.02);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    min-width: 0;
-    max-width: 100%;
-    animation: border-spin 3.8s linear infinite;
-}
-
-.c360-feature-card {
-    --border-angle: 0turn;
-    background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        conic-gradient(from var(--border-angle),
-            #e6e8ee 15%,
-            #0966ff 35%,
-            #ff5733 50%,
-            #0966ff 65%,
-            #e6e8ee 85%) border-box;
-    border: 1.5px solid transparent;
-    border-radius: 16px;
-    padding: 20px 22px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.025);
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-    animation: border-spin 3.8s linear infinite;
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-button.aia-layer-row {
-    --border-angle: 0turn;
-    position: relative;
-    width: 100%;
-    background: #0c0f17;
-    border: 1.5px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 16px 20px !important;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-    box-sizing: border-box;
-    min-width: 0;
-    overflow: hidden;
-}
-
-button.aia-layer-row.is-active,
-button.aia-layer-row.is-safety-row.is-active,
-button.aia-layer-row:hover,
-button.aia-layer-row.is-safety-row:hover {
-    --border-angle: 0turn;
-    background:
-        linear-gradient(#0d111c, #0d111c) padding-box,
-        conic-gradient(from var(--border-angle),
-            rgba(255, 255, 255, 0.08) 12%,
-            #1d6bf3 34%,
-            #6d28d9 48%,
-            #fd5531 62%,
-            #1d6bf3 78%,
-            rgba(255, 255, 255, 0.08) 92%) border-box;
-    border: 1.5px solid transparent;
-    animation: border-spin 3s linear infinite;
-}
-
-/* Right Detail & Live Conversation Panel */
-.aia-preview-panel {
-    --border-angle: 0turn;
-    background:
-        linear-gradient(#07090e, #07090e) padding-box,
-        conic-gradient(from var(--border-angle),
-            rgba(255, 255, 255, 0.08) 12%,
-            #1d6bf3 34%,
-            #6d28d9 48%,
-            #fd5531 62%,
-            #1d6bf3 78%,
-            rgba(255, 255, 255, 0.08) 92%) border-box;
-    border: 1.5px solid transparent;
-    border-radius: 18px;
-    padding: 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 28px;
-    min-width: 0;
-    box-sizing: border-box;
-    animation: border-spin 3s linear infinite;
-}
-
-.egr-card {
-    --border-angle: 0turn;
-    background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        conic-gradient(from var(--border-angle),
-            #eaecf0 14%,
-            #0966ff 35%,
-            #ff5733 50%,
-            #0966ff 65%,
-            #eaecf0 86%) border-box;
-    border: 1.5px solid transparent;
-    border-radius: 18px;
-    padding: 26px;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.025);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    box-sizing: border-box;
-    animation: border-spin 4s linear infinite;
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.wsp-tool-card {
-    --border-angle: 0turn;
-    --wsp-card-bg: #ffffff;
-    --wsp-card-track: #e6e8ee;
-    position: relative;
-    background: var(--wsp-card-bg);
-    border: 1.5px dashed #d7d4cb;
-    border-radius: 14px;
-    padding: 15px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    box-sizing: border-box;
-    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.consolidation-section .wsp-stack-showcase .wsp-tool-card:hover {
-    border: 1.5px solid transparent;
-    background:
-        linear-gradient(var(--wsp-card-bg), var(--wsp-card-bg)) padding-box,
-        conic-gradient(from var(--border-angle),
-            var(--wsp-card-track) 14%,
-            #0966ff 35%,
-            #ff5733 50%,
-            #0966ff 65%,
-            var(--wsp-card-track) 86%) border-box;
-    animation: border-spin 3s linear infinite;
-    box-shadow: 0 10px 24px rgba(9, 102, 255, 0.10);
-    transform: translateY(-2px);
-    z-index: 2;
-}
-
-/* Home FAQ Section */
-
-.home-faq-section .solution-faq-section {
-    padding-left: 0;
-    padding-right: 0;
-}
-
-.home-faq-section .solution-faq-list {
-    max-width: 780px;
-    margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-.home-faq-section .solution-faq-section {
-        width: 100%;
-    }
-}
-
-.cfw-outcomes>div {
-    --border-angle: 0turn;
-    background: #ffffff;
-    border: 1.5px solid var(--cfw-line);
-    border-radius: 20px;
-    padding: 18px;
-    line-height: 1.5;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.cfw-outcomes>div:hover {
-    border-color: transparent;
-    background:
-        linear-gradient(#ffffff, #ffffff) padding-box,
-        conic-gradient(from var(--border-angle),
-            var(--cfw-line) 14%,
-            #0966ff 35%,
-            #ff5733 50%,
-            #0966ff 65%,
-            var(--cfw-line) 86%) border-box;
-    box-shadow: 0 12px 28px -14px rgba(37, 99, 235, 0.22);
-    transform: translateY(-2px);
-    animation: border-spin 3s linear infinite;
-}
 /* FAQ Section */
 .solution-faq-section {
     padding-left: 20px;
@@ -704,6 +485,18 @@ button.aia-layer-row.is-safety-row:hover {
     width: 95%;
     max-width: 80rem;
     margin: 0 auto;
+}
+
+.resources-page-root .solution-faq-list {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .resources-page-root .solution-faq-section {
+        width: 100%;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
 }
 
 /* ===== Tab buttons (pill style like the screenshot) ===== */
@@ -1934,4 +1727,74 @@ body.event-lightbox-open {
   gap: 8px !important;
   box-sizing: border-box !important;
   border: 1px solid #e2e8f0 !important;
+}
+
+/* Scoped Sanity richTableBlock styling inside blog articles */
+.blog-article-body .blog-rich-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.75rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.blog-article-body .blog-rich-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+  margin: 0;
+}
+
+.blog-article-body .blog-rich-table thead th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.blog-article-body .blog-rich-table tbody td,
+.blog-article-body .blog-rich-table tbody th {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  color: #334155;
+  vertical-align: top;
+}
+
+.blog-article-body .blog-rich-table th:last-child,
+.blog-article-body .blog-rich-table td:last-child {
+  border-right: none;
+}
+
+.blog-article-body .blog-rich-table tbody tr:last-child td,
+.blog-article-body .blog-rich-table tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.blog-article-body .blog-rich-table-row-header {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.blog-article-body .blog-rich-table td p,
+.blog-article-body .blog-rich-table th p {
+  margin-bottom: 0;
+}
+
+.blog-article-body .blog-rich-table td p + p,
+.blog-article-body .blog-rich-table th p + p {
+  margin-top: 0.45rem;
+}
+
+.blog-article-body .blog-rich-table ul,
+.blog-article-body .blog-rich-table ol {
+  margin: 0.25rem 0;
+  padding-left: 1.2rem;
 }

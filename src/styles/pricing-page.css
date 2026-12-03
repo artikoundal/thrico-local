@@ -710,7 +710,7 @@ a.thrico-outline-btns:hover {
    FAQ Section Styles (from solution-templates.css)
    ========================================================= */
 
-.solution-faq-section {
+.pricing-page-root .solution-faq-section {
   padding-left: 20px;
   padding-right: 20px;
   width: 95%;
@@ -737,16 +737,17 @@ a.thrico-outline-btns:hover {
   -webkit-text-fill-color: transparent;
 }
 
-.innerpage-faq-list {
-  max-width: 820px;
+.pricing-page-root .innerpage-faq-list {
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
 }
 
-.innerpage-faq-item {
+.pricing-page-root .innerpage-faq-item {
   border-bottom: 1px solid #e5e7eb;
 }
 
-.innerpage-faq-question {
+.pricing-page-root .innerpage-faq-question {
   width: 100%;
   display: flex;
   align-items: center;
@@ -762,7 +763,7 @@ a.thrico-outline-btns:hover {
   font-family: inherit;
 }
 
-.innerpage-faq-question h3 {
+.pricing-page-root .innerpage-faq-question h3 {
   margin: 0;
   font-size: inherit;
   font-weight: inherit;
@@ -772,27 +773,27 @@ a.thrico-outline-btns:hover {
   text-align: left;
 }
 
-.innerpage-faq-icon {
+.pricing-page-root .innerpage-faq-icon {
   flex-shrink: 0;
   margin-left: 12px;
   transition: transform 0.25s ease;
 }
 
-.innerpage-faq-item.active .innerpage-faq-icon {
+.pricing-page-root .innerpage-faq-item.active .innerpage-faq-icon {
   transform: rotate(180deg);
 }
 
-.innerpage-faq-answer {
+.pricing-page-root .innerpage-faq-answer {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.25s ease;
 }
 
-.innerpage-faq-item.active .innerpage-faq-answer {
+.pricing-page-root .innerpage-faq-item.active .innerpage-faq-answer {
   max-height: 300px;
 }
 
-.innerpage-faq-answer p {
+.pricing-page-root .innerpage-faq-answer p {
   margin: 0 0 18px;
   color: #4b5563;
   font-size: 14px;
@@ -925,9 +926,10 @@ a.thrico-outline-btns:hover {
     font-size: 14px;
   }
 
-  .solution-faq-section {
-    padding-left: 16px;
-    padding-right: 16px;
+  .pricing-page-root .solution-faq-section {
+    width: 100%;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
     margin-top: 40px;
     margin-bottom: 40px;
   }

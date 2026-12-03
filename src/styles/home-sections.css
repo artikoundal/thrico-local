@@ -36,42 +36,56 @@
   justify-content: center;
 }
 
-/* Native security cards run smooth microanimations even before hover */
-.security-compliance-section .card-integrations .integ-track-left {
+/* Ensure SecurityScale hero heading sits above the blur glow and cards run subtle marquee/waves */
+.security-scale .ai-feature-hero-band .enterprise-heading-box {
+  position: relative;
+  z-index: 2;
+}
+
+.security-scale .deploy-key-box i,
+.security-scale .deploy-key-box svg {
+  width: 15px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.security-scale .security-container {
+  position: relative;
+  z-index: 2;
+}
+
+.security-scale .card-integrations .integ-track-left {
   animation: marqueeLeft 14s linear infinite;
+  animation-play-state: running !important;
 }
 
-.security-compliance-section .card-integrations .integ-track-right {
+.security-scale .card-integrations .integ-track-right {
   animation: marqueeRight 14s linear infinite;
+  animation-play-state: running !important;
 }
 
-.security-compliance-section .card-security .sec-line {
+.security-scale .card-security .sec-line {
   animation: secLineDashFlow 2.2s linear infinite;
+  animation-play-state: running !important;
 }
 
-.security-compliance-section .card-security .sec-line[class*="sec-r"] {
+.security-scale .card-security .sec-line[class*="sec-r"] {
   animation: secLineDashFlowReverse 2.2s linear infinite;
+  animation-play-state: running !important;
 }
 
-.security-compliance-section .sec-center-hub {
-  width: 78px;
-  height: 78px;
-  background: rgba(13, 15, 22, 0.9);
-  border-radius: 12px;
+@media (max-width: 1240px) {
+  .security-scale .security-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
-.security-compliance-section .sso-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-}
-
-.security-compliance-section .sso-check {
-  color: #22c55e;
-  font-weight: 700;
+@media (max-width: 767px) {
+  .security-scale .security-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }
 
 /* Ensure flywheel 4 bottom feature cards render as a 4-column row on desktop */

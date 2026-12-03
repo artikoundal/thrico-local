@@ -4,7 +4,7 @@
 }
 
 .thrive-uses_clip {
-    padding: 70px 100px 10px 100px;
+    padding: 30px 100px 10px 100px;
 }
 
 .thrive-flow_ui-bkg.t-mod-h {
@@ -295,14 +295,14 @@ button,
     --loam---web-library_terra-swatches---ube--ube-400: #6d4cd6;
     --loam---web-library_terra-swatches---ube--ube-100: #f5f3ff;
     --_swatches---color--pomegranate-200: #fecdd3;
-    --loam---web-library_typography---h3--letter-spacing: -.04em;
+    --loam---web-library_typography---h3--letter-spacing: -0.025em;
     --loam---web-library_typography--restart---h2--font-size: 4.5rem;
-    --loam---web-library_typography--restart---h2--font-weight: 500;
-    --loam---web-library_typography--restart---h2--line-height: 1;
-    --loam---web-library_typography--restart---h2--letter-spacing: -.03em;
-    --loam---web-library_typography--restart---h3--font-size: 3rem;
-    --loam---web-library_typography--restart---h3--font-weight: 600;
-    --loam---web-library_typography--restart---h3--line-height: 1;
+    --loam---web-library_typography--restart---h2--font-weight: 700;
+    --loam---web-library_typography--restart---h2--line-height: 1.15;
+    --loam---web-library_typography--restart---h2--letter-spacing: -0.025em;
+    --loam---web-library_typography--restart---h3--font-size: 2.25rem;
+    --loam---web-library_typography--restart---h3--font-weight: 700;
+    --loam---web-library_typography--restart---h3--line-height: 1.15;
     --loam---web-library_typography--restart---paragraph-medium--font-size: 1.25rem;
     --loam---web-library_typography--restart---paragraph-medium--line-height: 1.25;
     --loam---web-library_typography--restart---paragraph-medium--letter-spacing: 0em;
@@ -357,20 +357,20 @@ strong {
     font-family: var(--fonts--heading-font);
     font-size: var(--heading-–-h1--font-size);
     line-height: var(--heading-–-h1--line-height);
-    font-variation-settings: "wght" 575;
-    letter-spacing: -.04em;
+    font-variation-settings: normal;
+    letter-spacing: -0.025em;
     margin-bottom: .3em;
-    font-weight: 600
+    font-weight: 700
 }
 
 .h2 {
     font-family: var(--fonts--heading-font);
     font-size: var(--heading-–-h2--font-size);
     line-height: var(--heading-–-h2--line-height);
-    font-variation-settings: "wght" 530;
-    letter-spacing: -.03em;
+    font-variation-settings: normal;
+    letter-spacing: -0.025em;
     margin-bottom: .3em;
-    font-weight: 500
+    font-weight: 700
 }
 
 .btn.t-mod-white {
@@ -660,9 +660,10 @@ strong {
 }
 
 .t-heading-h2 {
+    font-family: var(--fonts--heading-font);
     font-size: var(--_typography---h2--font-size);
     line-height: var(--_typography---h2--line-height);
-    font-variation-settings: "wght" 530;
+    font-variation-settings: normal;
     font-weight: var(--_typography---h2--font-weight);
     letter-spacing: var(--_typography---h2--letter-spacing);
     margin-bottom: 0
@@ -953,11 +954,12 @@ strong {
 }
 
 .t-heading-h3 {
+    font-family: var(--fonts--heading-font);
     font-size: 36px;
-    line-height: 41px;
-    font-variation-settings: "wght" 530;
-    font-weight: var(--_typography---h3--font-weight);
-    letter-spacing: var(--_typography---h3--letter-spacing);
+    line-height: 1.15;
+    font-variation-settings: normal;
+    font-weight: 700;
+    letter-spacing: -0.025em;
     margin-bottom: 0
 }
 
@@ -2567,59 +2569,13 @@ strong {
     }
 }
 
-/* FlowTabs Subtitle Centering & Visibility */
-.section-thrive-home-flow [data-uses="text-list"] {
-    width: 100%;
-    max-width: 44rem;
-    min-height: 3.5rem;
-    margin: 0 auto 0.25rem;
-    justify-items: center !important;
-    align-items: center;
-}
-.section-thrive-home-flow [data-uses="text"] {
-    width: 100%;
-    justify-self: center;
-    text-align: center;
-}
-.section-thrive-home-flow [data-uses="text"] p {
-    display: block !important;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.125rem;
-    line-height: 1.5;
-    color: #4b5563;
-    margin: 0 auto;
+p.t-text-medium.t-util-text-center {
+    display: none;
 }
 
-/* Gamified Community Infrastructure - Navigation Arrows (Desktop & Mobile) */
+/* Gamified Community Infrastructure - Mobile Navigation Arrows */
 .thrive-flow_tab-arrow {
-    display: flex !important;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 25;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    color: #1f2937;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    padding: 0;
-    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
-}
-.thrive-flow_tab-arrow.t-mod-prev { left: 6px; }
-.thrive-flow_tab-arrow.t-mod-next { right: 6px; }
-.thrive-flow_tab-arrow:hover {
-    background-color: #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-}
-.thrive-flow_tab-arrow svg {
-    width: 15px;
-    height: 15px;
-    pointer-events: none;
+    display: none !important;
 }
 
 @media screen and (max-width: 767px) {
