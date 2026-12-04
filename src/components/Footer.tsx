@@ -13,7 +13,7 @@ export default function Footer({ setCurrentPage }) {
   };
 
   return (
-    <footer className="thrico-foote">
+    <footer className="thrico-footer">
       {/* Footer Middle Section (Community Banner) */}
       <section className="footer-middle-sec">
         <div className="hero-banner footer-cta-banner">
