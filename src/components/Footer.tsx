@@ -13,7 +13,7 @@ export default function Footer({ setCurrentPage }) {
   };
 
   return (
-    <footer className="thrico-footer">
+    <footer className="thrico-foote">
       {/* Footer Middle Section (Community Banner) */}
       <section className="footer-middle-sec">
         <div className="hero-banner footer-cta-banner">
@@ -348,17 +348,17 @@ export default function Footer({ setCurrentPage }) {
               <div className="thrico-brand">
                 <img src="https://thrico.com/wp-content/uploads/2026/08/catalyst.svg" alt="Catalyst Logo" />
                 <img src="https://thrico.com/wp-content/uploads/2026/08/Inception-Program.svg" alt="Inception Program Logo" />
-                <a 
-                  href="https://www.producthunt.com/products/thrico-build-thriving-communities/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-thrico-build-thriving-communities" 
-                  target="_blank" 
+                <a
+                  href="https://www.producthunt.com/products/thrico-build-thriving-communities/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-thrico-build-thriving-communities"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="mobile-logo"
                 >
-                  <img 
-                    src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1300244&theme=light" 
-                    alt="Thrico - Gamified Community Infrastructure | Product Hunt" 
-                    style={{ width: '250px', height: '54px' }} 
-                    width="250" 
+                  <img
+                    src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1300244&theme=light"
+                    alt="Thrico - Gamified Community Infrastructure | Product Hunt"
+                    style={{ width: '250px', height: '54px' }}
+                    width="250"
                     height="54"
                   />
                 </a>
