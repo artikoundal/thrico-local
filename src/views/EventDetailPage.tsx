@@ -2,24 +2,26 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight, MapPin, X, ZoomIn } from 'lucide-react';
-import { EVENTS_DATA } from '../data/eventsData';
+import { PortableText, type PortableTextComponents } from 'next-sanity';
 import { useAppNavigation } from '../context/NavigationContext';
+import { urlFor } from '../sanity/lib/image';
+import type { EventCardItem, EventDetailItem } from '../sanity/lib/queries';
 import '../styles/resources-shared.css';
 
-export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPage }: { slug?: string; setCurrentPage?: (page?: string) => void } = {}) {
+interface EventDetailPageProps {
+  event: EventDetailItem;
+  relatedEvents?: EventCardItem[];
+  setCurrentPage?: (page?: string) => void;
+}
+
+export default function EventDetailPage({
+  event,
+  relatedEvents = [],
+  setCurrentPage: propSetCurrentPage,
+}: EventDetailPageProps) {
   const { setCurrentPage: ctxSetCurrentPage } = useAppNavigation();
   const setCurrentPage = propSetCurrentPage || ctxSetCurrentPage;
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-
-  const event = useMemo(
-    () => EVENTS_DATA.find((e) => e.slug === slug) || EVENTS_DATA[0],
-    [slug]
-  );
-
-  const relatedEvents = useMemo(
-    () => EVENTS_DATA.filter((e) => e.slug !== event.slug).slice(0, 3),
-    [event.slug]
-  );
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const gallery = event.gallery || [];
   const isLightboxOpen = lightboxIndex !== null && gallery.length > 0;
@@ -44,7 +46,7 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
 
   useEffect(() => {
     setLightboxIndex(null);
-  }, [slug]);
+  }, [event.slug]);
 
   useEffect(() => {
     if (!isLightboxOpen) {
@@ -53,7 +55,7 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
     }
 
     document.body.classList.add('event-lightbox-open');
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeLightbox();
       else if (e.key === 'ArrowLeft') showPrevImage();
       else if (e.key === 'ArrowRight') showNextImage();
@@ -65,10 +67,51 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
     };
   }, [isLightboxOpen, closeLightbox, showPrevImage, showNextImage]);
 
-  const liveEventUrl = `https://thrico.com/events/${event.slug}/`;
-  const activePhoto = isLightboxOpen ? gallery[lightboxIndex] : null;
+  const portableTextComponents = useMemo<PortableTextComponents>(
+    () => ({
+      types: {
+        image: ({ value }) => {
+          if (!value?.asset) return null;
+          let imgUrl = '';
+          try {
+            imgUrl = urlFor(value).width(1200).auto('format').url();
+          } catch {
+            return null;
+          }
+          return (
+            <figure className="my-4">
+              <img
+                src={imgUrl}
+                alt={value.alt || event.title}
+                className="img-fluid rounded w-100"
+                loading="lazy"
+              />
+            </figure>
+          );
+        },
+      },
+      marks: {
+        link: ({ children, value }) => {
+          const href = typeof value?.href === 'string' ? value.href : '#';
+          const isExternal = /^https?:\/\//i.test(href);
+          return (
+            <a
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+            >
+              {children}
+            </a>
+          );
+        },
+      },
+    }),
+    [event.title]
+  );
 
-  const stripHtml = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const liveEventUrl = `https://thrico.com/event/${event.slug}/`;
+  const activePhoto = isLightboxOpen && lightboxIndex !== null ? gallery[lightboxIndex] : null;
+  const heroImage = event.imageFull || event.image;
 
   return (
     <div className="resources-page-root">
@@ -117,10 +160,10 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
         </div>
 
         {/* Featured Image */}
-        {event.image && (
+        {heroImage && (
           <div className="blog-hero-image-wrapper mb-5">
             <img
-              src={event.image}
+              src={heroImage}
               alt={event.imageAlt || event.title}
               className="img-fluid rounded w-100 wp-post-image"
             />
@@ -130,11 +173,10 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
         <div className="row">
           <article className="col-12 blog-article-body" id="articleContent">
             {/* Event Description */}
-            {event.descriptionHtml && (
-              <div
-                className="event-description mb-5"
-                dangerouslySetInnerHTML={{ __html: event.descriptionHtml }}
-              />
+            {event.description && event.description.length > 0 && (
+              <div className="event-description mb-5">
+                <PortableText value={event.description} components={portableTextComponents} />
+              </div>
             )}
 
             {/* Event Video */}
@@ -174,7 +216,7 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
                     >
                       <div className="event-gallery-card">
                         <img
-                          src={photo.src}
+                          src={photo.thumb || photo.src}
                           alt={photo.alt || event.title}
                           className="event-gallery-img"
                           loading="lazy"
@@ -194,45 +236,54 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
         </div>
 
         {/* More Events */}
-        <div className="mt-5 pt-5 border-top">
-          <h3 className="fw-bold mb-4">More Events</h3>
-          <div className="row g-4">
-            {relatedEvents.map((rel) => {
-              const snippet = stripHtml(rel.descriptionHtml);
-              const shortText = snippet.length > 105 ? `${snippet.slice(0, 105)}...` : snippet;
-              return (
-                <div key={rel.slug} className="col-md-4">
-                  <a
-                    href={`/event/${rel.slug}`}
-                    className="text-decoration-none"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (setCurrentPage) setCurrentPage(`event/${rel.slug}`);
-                    }}
-                  >
-                    <div className="related-article-card">
-                      <img
-                        src={rel.image}
-                        alt={rel.imageAlt || rel.title}
-                        className="related-article-img wp-post-image"
-                        loading="lazy"
-                      />
-                      <div className="p-3">
-                        <h6 className="fw-bold text-dark mt-2">{rel.title}</h6>
-                        <p className="small text-muted mb-0">{shortText}</p>
+        {relatedEvents.length > 0 && (
+          <div className="mt-5 pt-5 border-top">
+            <h3 className="fw-bold mb-4">More Events</h3>
+            <div className="row g-4">
+              {relatedEvents.map((rel) => {
+                const snippet = rel.excerpt || '';
+                const shortText = snippet.length > 105 ? `${snippet.slice(0, 105)}...` : snippet;
+                return (
+                  <div key={rel.id || rel.slug} className="col-md-4">
+                    <a
+                      href={`/event/${rel.slug}`}
+                      className="text-decoration-none"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (setCurrentPage) setCurrentPage(`event/${rel.slug}`);
+                      }}
+                    >
+                      <div className="related-article-card">
+                        {rel.image && (
+                          <img
+                            src={rel.image}
+                            alt={rel.imageAlt || rel.title}
+                            className="related-article-img wp-post-image"
+                            loading="lazy"
+                          />
+                        )}
+                        <div className="p-3">
+                          <h6 className="fw-bold text-dark mt-2">{rel.title}</h6>
+                          {shortText && <p className="small text-muted mb-0">{shortText}</p>}
+                        </div>
                       </div>
-                    </div>
-                  </a>
-                </div>
-              );
-            })}
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {/* Lightbox Modal */}
-      {isLightboxOpen && activePhoto && (
-        <div className="event-lightbox active" role="dialog" aria-modal="true" aria-label="Event photo viewer">
+      {isLightboxOpen && activePhoto && lightboxIndex !== null && (
+        <div
+          className="event-lightbox active"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Event photo viewer"
+        >
           <div className="event-lightbox-backdrop" onClick={closeLightbox} />
           <div className="event-lightbox-header">
             <div className="event-lightbox-counter">
@@ -286,4 +337,3 @@ export default function EventDetailPage({ slug, setCurrentPage: propSetCurrentPa
     </div>
   );
 }
-
