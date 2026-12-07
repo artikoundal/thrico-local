@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { DEFAULT_PERSPECTIVES } from '@/data/defaultPerspectives';
+import { getYouTubeEmbedUrl } from '@/utils/videoUrl';
 
 interface PerspectiveItem {
   _id?: string;
@@ -239,7 +240,9 @@ export default function Perspectives({ setCurrentPage }) {
               }}
             >
               <img src={item.img} alt={item.fullName} loading="eager" />
-              <video src={item.video} muted loop playsInline preload="metadata" />
+              {!getYouTubeEmbedUrl(item.video) && (
+                <video src={item.video} muted loop playsInline preload="metadata" />
+              )}
             </div>
           ))}
         </div>
@@ -324,6 +327,17 @@ export default function Perspectives({ setCurrentPage }) {
 
             <div className="ff-guides-modal-top">
               <div className="ff-guides-modal-left">
+                {getYouTubeEmbedUrl(selectedPerson.video) ? (
+                  <iframe
+                    key={selectedPerson.video}
+                    src={getYouTubeEmbedUrl(selectedPerson.video) || ''}
+                    title={`${selectedPerson.fullName} video`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                ) : (
+                  <>
                 <video
                   ref={modalVideoRef}
                   key={selectedPerson.video}
@@ -377,6 +391,8 @@ export default function Perspectives({ setCurrentPage }) {
                     </svg>
                   )}
                 </button>
+                  </>
+                )}
               </div>
 
               <div className="ff-guides-modal-right">

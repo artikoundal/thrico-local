@@ -1,15 +1,19 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  CheckCircle2,
   Database,
+  ImagePlus,
   Pencil,
   Plus,
   RefreshCw,
   Trash2,
+  Upload,
   Video,
   X,
 } from 'lucide-react';
+import { getYouTubeVideoId } from '@/utils/videoUrl';
 
 interface TagItem {
   icon: string;
@@ -50,6 +54,52 @@ const EMPTY_FORM: FormState = {
   tags: [{ icon: '✨', text: '' }],
 };
 
+const MAX_IMAGE_DIM = 900;
+
+function compressImageToDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read image file'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Invalid image file'));
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > MAX_IMAGE_DIM || height > MAX_IMAGE_DIM) {
+          if (width >= height) {
+            height = Math.round((height * MAX_IMAGE_DIM) / width);
+            width = MAX_IMAGE_DIM;
+          } else {
+            width = Math.round((width * MAX_IMAGE_DIM) / height);
+            height = MAX_IMAGE_DIM;
+          }
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas not supported'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+
+        // Prefer WebP (supports transparency & tiny size), fallback to PNG/JPEG
+        const webpUrl = canvas.toDataURL('image/webp', 0.85);
+        if (webpUrl.startsWith('data:image/webp')) {
+          resolve(webpUrl);
+          return;
+        }
+        const fallbackType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+        resolve(canvas.toDataURL(fallbackType, 0.85));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 interface TeamModuleProps {
   onCountChange?: (count: number) => void;
 }
@@ -59,7 +109,10 @@ export default function TeamModule({ onCountChange }: TeamModuleProps) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [showUrlInput, setShowUrlInput] = useState(false);
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -96,6 +149,7 @@ export default function TeamModule({ onCountChange }: TeamModuleProps) {
 
   const openCreateModal = () => {
     setEditingId(null);
+    setShowUrlInput(false);
     setForm({
       ...EMPTY_FORM,
       order: items.length,
@@ -106,6 +160,7 @@ export default function TeamModule({ onCountChange }: TeamModuleProps) {
 
   const openEditModal = (item: PerspectiveRecord) => {
     setEditingId(item._id);
+    setShowUrlInput(false);
     setForm({
       firstName: item.firstName,
       fullName: item.fullName,
@@ -122,8 +177,40 @@ export default function TeamModule({ onCountChange }: TeamModuleProps) {
     setModalOpen(true);
   };
 
+  const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      showNotice('error', 'Please select a valid image file (PNG, JPG, WEBP)');
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      showNotice('error', 'Image is too large (max 10 MB)');
+      e.target.value = '';
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      setForm((prev) => ({ ...prev, img: dataUrl }));
+    } catch {
+      showNotice('error', 'Could not process the selected image');
+    } finally {
+      setUploadingImage(false);
+      e.target.value = '';
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!form.img.trim()) {
+      showNotice('error', 'Please upload a portrait image first');
+      return;
+    }
     setSaving(true);
 
     try {
@@ -740,42 +827,190 @@ export default function TeamModule({ onCountChange }: TeamModuleProps) {
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <label style={labelStyle}>Portrait Image URL *</label>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '6px',
+                  }}
+                >
+                  <label style={{ ...labelStyle, marginBottom: 0 }}>Portrait Image *</label>
+                  <button
+                    type="button"
+                    onClick={() => setShowUrlInput((prev) => !prev)}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      color: '#2563eb',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {showUrlInput ? 'Hide URL input' : 'Or paste image URL'}
+                  </button>
+                </div>
+
                 <input
-                  required
-                  type="url"
-                  value={form.img}
-                  onChange={(e) => setForm({ ...form, img: e.target.value })}
-                  placeholder="https://..."
-                  style={inputStyle}
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageFileChange}
+                  style={{ display: 'none' }}
                 />
-                {form.img && (
-                  <div style={{ marginTop: '8px' }}>
+
+                {form.img ? (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      padding: '12px',
+                      borderRadius: '12px',
+                      border: '1px solid #e2e8f0',
+                      background: '#f8fafc',
+                    }}
+                  >
                     <img
                       src={form.img}
                       alt="Preview"
                       style={{
-                        height: '80px',
-                        borderRadius: '8px',
-                        border: '1px solid #e2e8f0',
+                        height: '84px',
+                        width: '84px',
+                        borderRadius: '10px',
+                        border: '1px solid #cbd5e1',
                         objectFit: 'contain',
-                        background: '#f8fafc',
+                        background: '#ffffff',
+                        flexShrink: 0,
                       }}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#0f172a' }}>
+                        {form.img.startsWith('data:image/')
+                          ? 'Uploaded image ready'
+                          : 'Image loaded from URL'}
+                      </div>
+                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                        PNG, JPG, or WEBP (auto-optimized)
+                      </div>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={uploadingImage}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            padding: '6px 12px',
+                            borderRadius: '8px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#0f172a',
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <Upload size={13} />
+                          {uploadingImage ? 'Processing...' : 'Change Image'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setForm((prev) => ({ ...prev, img: '' }))}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            padding: '6px 10px',
+                            borderRadius: '8px',
+                            border: '1px solid #fecaca',
+                            background: '#fef2f2',
+                            color: '#dc2626',
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          <Trash2 size={13} />
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingImage}
+                    style={{
+                      width: '100%',
+                      padding: '22px 16px',
+                      borderRadius: '12px',
+                      border: '1.5px dashed #94a3b8',
+                      background: '#f8fafc',
+                      color: '#334155',
+                      cursor: uploadingImage ? 'wait' : 'pointer',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: '6px',
+                    }}
+                  >
+                    <ImagePlus size={24} color="#2563eb" />
+                    <span style={{ fontSize: '14px', fontWeight: 600, color: '#0f172a' }}>
+                      {uploadingImage ? 'Optimizing image...' : 'Click to Upload Portrait Image'}
+                    </span>
+                    <span style={{ fontSize: '12px', color: '#64748b' }}>
+                      PNG, JPG, WEBP — automatically resized &amp; saved
+                    </span>
+                  </button>
+                )}
+
+                {showUrlInput && (
+                  <div style={{ marginTop: '8px' }}>
+                    <input
+                      type="url"
+                      value={form.img.startsWith('data:image/') ? '' : form.img}
+                      onChange={(e) => setForm({ ...form, img: e.target.value })}
+                      placeholder="https://..."
+                      style={inputStyle}
                     />
                   </div>
                 )}
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <label style={labelStyle}>Video URL (MP4) *</label>
+                <label style={labelStyle}>Video URL (YouTube / Shorts / MP4) *</label>
                 <input
                   required
                   type="url"
                   value={form.video}
                   onChange={(e) => setForm({ ...form, video: e.target.value })}
-                  placeholder="https://.../video.mp4"
+                  placeholder="https://www.youtube.com/shorts/... or https://.../video.mp4"
                   style={inputStyle}
                 />
+                {getYouTubeVideoId(form.video) && (
+                  <div
+                    style={{
+                      marginTop: '6px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      color: '#047857',
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
+                      padding: '3px 9px',
+                      borderRadius: '999px',
+                    }}
+                  >
+                    <CheckCircle2 size={13} />
+                    YouTube / Shorts link detected — will embed automatically
+                  </div>
+                )}
               </div>
 
               <div style={{ marginBottom: '14px' }}>
