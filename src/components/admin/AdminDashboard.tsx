@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Layers,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -15,9 +16,10 @@ import {
   X,
 } from 'lucide-react';
 import TeamModule from './TeamModule';
+import EcosystemsModule from './EcosystemsModule';
 import './admin-dashboard.css';
 
-type ModuleKey = 'dashboard' | 'team';
+type ModuleKey = 'dashboard' | 'team' | 'ecosystems';
 
 interface SidebarModule {
   key: ModuleKey;
@@ -44,6 +46,14 @@ const SIDEBAR_MODULES: SidebarModule[] = [
     liveHref: '/#perspectives-section',
     Icon: Users,
   },
+  {
+    key: 'ecosystems',
+    label: 'Ecosystems',
+    section: 'modules',
+    description: 'Manage Diverse Community Ecosystems tabs & highlights on the homepage.',
+    liveHref: '/#diverse-ecosystems',
+    Icon: Layers,
+  },
 ];
 
 export default function AdminDashboard({ adminEmail }: { adminEmail: string }) {
@@ -52,6 +62,7 @@ export default function AdminDashboard({ adminEmail }: { adminEmail: string }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [teamCount, setTeamCount] = useState<number | null>(null);
+  const [ecosystemsCount, setEcosystemsCount] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,6 +71,15 @@ export default function AdminDashboard({ adminEmail }: { adminEmail: string }) {
       .then((json) => {
         if (!cancelled && json?.success && Array.isArray(json.data)) {
           setTeamCount(json.data.length);
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/ecosystems', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && json?.success && Array.isArray(json.data)) {
+          setEcosystemsCount(json.data.length);
         }
       })
       .catch(() => {});
@@ -177,7 +197,12 @@ export default function AdminDashboard({ adminEmail }: { adminEmail: string }) {
               {moduleNavItems.map((item) => {
                 const Icon = item.Icon;
                 const isActive = activeModule === item.key;
-                const badgeCount = item.key === 'team' ? teamCount : null;
+                const badgeCount =
+                  item.key === 'team'
+                    ? teamCount
+                    : item.key === 'ecosystems'
+                      ? ecosystemsCount
+                      : null;
                 return (
                   <button
                     key={item.key}
@@ -348,11 +373,90 @@ export default function AdminDashboard({ adminEmail }: { adminEmail: string }) {
                     <ArrowRight size={14} />
                   </div>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => selectModule('ecosystems')}
+                  style={{
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '16px',
+                    padding: '20px',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '10px',
+                        background: '#fef3c7',
+                        color: '#d97706',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
+                      <Layers size={20} />
+                    </div>
+                    <span
+                      style={{
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        padding: '4px 10px',
+                        borderRadius: '999px',
+                        background: '#f1f5f9',
+                        color: '#0f172a',
+                      }}
+                    >
+                      {ecosystemsCount !== null ? `${ecosystemsCount} tabs` : '...'}
+                    </span>
+                  </div>
+
+                  <div>
+                    <div style={{ fontSize: '17px', fontWeight: 700, color: '#0f172a' }}>
+                      Community Ecosystems
+                    </div>
+                    <div style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>
+                      Manage ecosystem tabs, descriptions, Best For tags, and highlights on the
+                      homepage.
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      color: '#2563eb',
+                      marginTop: 'auto',
+                    }}
+                  >
+                    Open Ecosystems Module
+                    <ArrowRight size={14} />
+                  </div>
+                </button>
               </div>
             </div>
           )}
 
           {activeModule === 'team' && <TeamModule onCountChange={setTeamCount} />}
+          {activeModule === 'ecosystems' && (
+            <EcosystemsModule onCountChange={setEcosystemsCount} />
+          )}
         </main>
       </div>
     </div>
