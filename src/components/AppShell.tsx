@@ -114,10 +114,16 @@ export default function AppShell({ children }) {
     [router]
   );
 
+  const isStandaloneRoute = pathname?.startsWith('/admin') || pathname?.startsWith('/studio');
+
   const contextValue = useMemo(
     () => ({ currentPage, setCurrentPage }),
     [currentPage, setCurrentPage]
   );
+
+  if (isStandaloneRoute) {
+    return <>{children}</>;
+  }
 
   return (
     <NavigationContext.Provider value={contextValue}>

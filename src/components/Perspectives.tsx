@@ -1,115 +1,53 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { DEFAULT_PERSPECTIVES } from '@/data/defaultPerspectives';
 
-const GUIDES = [
-  {
-    index: 0,
-    rotClass: 'ff-guides-r1',
-    firstName: 'Prof. Sastri',
-    fullName: 'Prof. O.S. K.S. Sastri',
-    role: 'Professor, Central University of Himachal Pradesh',
-    desc:
-      'Prof. O.S. K.S. Sastri is a Professor at Central University of Himachal Pradesh. He brings deep academic insights, research excellence, and strategic perspective to building thriving educational and research communities.',
-    tags: [
-      { icon: '🎓', text: 'Professor' },
-      { icon: '🏛️', text: 'CUHP' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/08/27124836/profile7.png',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/10115347/Rachanya-Feedback-Sastri-Ji.mp4',
-  },
-  {
-    index: 1,
-    rotClass: 'ff-guides-r2',
-    firstName: 'Additi',
-    fullName: 'Additi Upadhyay',
-    role: 'Founder, Noveum.AI',
-    desc:
-      'Additi Upadhyay is the Founder of Noveum.AI, leveraging cutting-edge Artificial Intelligence to drive innovation and build high-engagement tech communities.',
-    tags: [
-      { icon: '🤖', text: 'Noveum.AI' },
-      { icon: '💡', text: 'Founder' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/02043212/Perspectives3.webp',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/11052631/Aditi.mp4',
-  },
-  {
-    index: 2,
-    rotClass: 'ff-guides-r3',
-    firstName: 'Chaitanya',
-    fullName: 'Chaitanya Mehta',
-    role: 'Founder, Rad Kring Aviation',
-    desc:
-      'Chaitanya Mehta is the Founder of Rad Kring Aviation, specializing in aviation innovation, strategic growth, and building future-ready aerospace networks.',
-    tags: [
-      { icon: '✈️', text: 'Aviation' },
-      { icon: '🚀', text: 'Founder' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/02043213/Perspectives2.webp',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/11053544/Chaitanya-mehta.mp4',
-  },
-  {
-    index: 3,
-    rotClass: 'ff-guides-r4',
-    firstName: 'Dipasha',
-    fullName: 'Dipasha Gautum',
-    role: 'Advocate',
-    desc:
-      'Dipasha Gautum is a practicing Advocate, providing structured legal guidance, advocacy, and compliance insights for growing businesses and organizations.',
-    tags: [
-      { icon: '⚖️', text: 'Legal' },
-      { icon: '📜', text: 'Advocate' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/02043211/Perspectives4.webp',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/10115351/Dipasha-Gautum-Feedback-reel-3.mp4',
-  },
-  {
-    index: 4,
-    rotClass: 'ff-guides-r5',
-    firstName: 'Varun',
-    fullName: 'Varun Deo Panwar',
-    role: 'Founder & CEO of Devot Motors',
-    desc:
-      'Varun Deo Panwar is the Founder & CEO of Devot Motors, pioneering electric vehicle technology, automotive engineering, and sustainable mobility leadership.',
-    tags: [
-      { icon: '🏎️', text: 'Devot Motors' },
-      { icon: '⚡', text: 'CEO' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/02043210/Perspectives6.webp',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/11053555/varun-deo-panwar-1.mp4',
-  },
-  {
-    index: 5,
-    rotClass: 'ff-guides-r6',
-    firstName: 'Srishti',
-    fullName: 'Srishti Gond',
-    role: 'Fashion Technology Student, New Delhi',
-    desc:
-      'Srishti Gond is a Fashion Technology Student based in New Delhi, focusing on modern apparel technology, design aesthetics, and creative innovation.',
-    tags: [
-      { icon: '🎨', text: 'Fashion Tech' },
-      { icon: '✨', text: 'New Delhi' },
-    ],
-    img: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/02043209/Perspectives5.webp',
-    video: 'https://d1mluk3as397pq.cloudfront.net/wp-content/uploads/2026/09/10114853/SrishtiFeedback-reel.mp4',
-  },
-];
+interface PerspectiveItem {
+  _id?: string;
+  firstName: string;
+  fullName: string;
+  role: string;
+  desc: string;
+  img: string;
+  video: string;
+  tags?: { icon: string; text: string }[];
+  order?: number;
+}
 
 export default function Perspectives({ setCurrentPage }) {
-  const [selectedIndex, setSelectedIndex] = useState(null);
+  const [guides, setGuides] = useState<PerspectiveItem[]>(DEFAULT_PERSPECTIVES);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [isMuted, setIsMuted] = useState(true);
   const [activeDot, setActiveDot] = useState(0);
   const [tooltip, setTooltip] = useState({ visible: false, text: '', x: 0, y: 0 });
 
-  const photoRowRef = useRef(null);
-  const cardRefs = useRef([]);
-  const modalVideoRef = useRef(null);
+  const photoRowRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const modalVideoRef = useRef<HTMLVideoElement | null>(null);
   const dragStateRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
 
-  const selectedPerson = selectedIndex !== null ? GUIDES[selectedIndex] : null;
-  const prevPerson = selectedIndex !== null && selectedIndex > 0 ? GUIDES[selectedIndex - 1] : null;
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/perspectives', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && json?.success && Array.isArray(json.data) && json.data.length > 0) {
+          setGuides(json.data);
+        }
+      })
+      .catch(() => {
+        // Keep default fallback perspectives if API is unavailable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const selectedPerson = selectedIndex !== null ? guides[selectedIndex] : null;
+  const prevPerson = selectedIndex !== null && selectedIndex > 0 ? guides[selectedIndex - 1] : null;
   const nextPerson =
-    selectedIndex !== null && selectedIndex < GUIDES.length - 1 ? GUIDES[selectedIndex + 1] : null;
+    selectedIndex !== null && selectedIndex < guides.length - 1 ? guides[selectedIndex + 1] : null;
 
   const openModal = (index) => {
     setTooltip((prev) => ({ ...prev, visible: false }));
@@ -134,7 +72,7 @@ export default function Perspectives({ setCurrentPage }) {
         setSelectedIndex((idx) => (idx !== null && idx > 0 ? idx - 1 : idx));
         setIsMuted(true);
       } else if (e.key === 'ArrowRight') {
-        setSelectedIndex((idx) => (idx !== null && idx < GUIDES.length - 1 ? idx + 1 : idx));
+        setSelectedIndex((idx) => (idx !== null && idx < guides.length - 1 ? idx + 1 : idx));
         setIsMuted(true);
       }
     };
@@ -144,7 +82,7 @@ export default function Perspectives({ setCurrentPage }) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedIndex]);
+  }, [selectedIndex, guides.length]);
 
   // Sync mute state & replay video reliably whenever selected guide changes
   useEffect(() => {
@@ -164,7 +102,7 @@ export default function Perspectives({ setCurrentPage }) {
     const paddingLeft = parseFloat(window.getComputedStyle(row).paddingLeft) || 16;
 
     if (Math.ceil(row.scrollLeft + row.clientWidth) >= row.scrollWidth - 15) {
-      setActiveDot(GUIDES.length - 1);
+      setActiveDot(guides.length - 1);
       return;
     }
 
@@ -251,14 +189,14 @@ export default function Perspectives({ setCurrentPage }) {
           onMouseUp={stopRowDrag}
           onMouseLeave={stopRowDrag}
         >
-          {GUIDES.map((item, idx) => (
+          {guides.map((item, idx) => (
             <div
-              key={item.fullName}
+              key={item._id || `${item.fullName}-${idx}`}
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
-              className={`ff-guides-photo-card ${item.rotClass}`}
-              data-index={item.index}
+              className={`ff-guides-photo-card ff-guides-r${(idx % 6) + 1}`}
+              data-index={idx}
               role="button"
               tabIndex={0}
               aria-label={`More about ${item.firstName}`}
@@ -311,9 +249,9 @@ export default function Perspectives({ setCurrentPage }) {
           id="ffGuidesNavDots"
           aria-label="Perspectives Carousel Navigation"
         >
-          {GUIDES.map((g, idx) => (
+          {guides.map((g, idx) => (
             <button
-              key={g.fullName}
+              key={g._id || `${g.fullName}-${idx}`}
               type="button"
               className={`ff-guides-dot ${activeDot === idx ? 'active' : ''}`}
               data-index={idx}
